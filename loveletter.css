@@ -1,0 +1,454 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #f8eeee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+  font-family: "Poppins", sans-serif;
+  color: #563b43;
+}
+
+.invitation-wrapper {
+  width: 100%;
+  max-width: 750px;
+}
+
+.invitation-card {
+  position: relative;
+  overflow: hidden;
+  background: #fffdf9;
+  border: 1px solid #ead5d7;
+  border-radius: 8px;
+  padding: 55px 65px;
+  text-align: center;
+  box-shadow: 0 15px 50px rgba(115, 64, 75, 0.12);
+}
+
+.invitation-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #ead5d7;
+  pointer-events: none;
+}
+
+.top-heart {
+  color: #b76e79;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #a77b80;
+  margin-bottom: 18px;
+}
+
+.main-title {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(55px, 9vw, 85px);
+  font-weight: normal;
+  color: #a34f65;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  letter-spacing: 3px;
+  color: #76545b;
+  margin-top: 10px;
+}
+
+.divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 30px auto;
+}
+
+.divider span {
+  width: 65px;
+  height: 1px;
+  background: #dcb7bc;
+}
+
+.divider i {
+  font-style: normal;
+  color: #bd7886;
+  font-size: 19px;
+}
+
+.letter-heading {
+  font-family: "Great Vibes", cursive;
+  font-size: 36px;
+  color: #a34f65;
+  margin-bottom: 20px;
+}
+
+.letter-content {
+  max-width: 530px;
+  margin: auto;
+  font-size: 13px;
+  line-height: 2.1;
+  color: #725e61;
+  font-weight: 300;
+}
+
+.letter-content p {
+  margin-bottom: 15px;
+}
+
+.highlight {
+  font-family: "Playfair Display", serif;
+  color: #a34f65;
+  font-weight: 600;
+}
+
+.event-details {
+  background: #fbf0ef;
+  border: 1px solid #f0dcdd;
+  border-radius: 8px;
+  padding: 25px 20px;
+  margin: 30px auto;
+  max-width: 470px;
+}
+
+.event-details h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: #a34f65;
+  margin-bottom: 18px;
+}
+
+.detail-item {
+  margin: 12px 0;
+}
+
+.detail-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a77b80;
+  margin-bottom: 5px;
+}
+
+.detail-value {
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  color: #63454c;
+}
+
+.closing-message {
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.9;
+  color: #76545b;
+  margin: 25px auto;
+}
+
+.signature {
+  font-family: "Great Vibes", cursive;
+  font-size: 42px;
+  color: #a34f65;
+  margin-top: 12px;
+}
+
+.bottom-heart {
+  font-size: 22px;
+  color: #b76e79;
+  margin-top: 25px;
+}
+
+.footer {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b18b90;
+  margin-top: 12px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .invitation-card {
+    padding: 45px 28px;
+  }
+
+  .invitation-card::before {
+    inset: 8px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .letter-content {
+    font-size: 12px;
+  }
+
+  .event-details {
+    padding: 20px 12px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+  }
+}
+
+/* ==============================
+   EMAIL INTRO ANIMATION
+============================== */
+
+.email-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8eeee, #f5dfe3);
+  transition:
+    opacity 0.8s ease,
+    visibility 0.8s ease;
+}
+
+.email-intro.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.email-container {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  animation: emailAppear 1s ease forwards;
+}
+
+.email-message h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  color: #a34f65;
+  margin: 10px 0;
+}
+
+.email-message p {
+  color: #76545b;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.email-heart {
+  display: block;
+  color: #bd7886;
+  font-size: 28px;
+  animation: heartBeat 1.5s infinite;
+}
+
+.click-text {
+  display: inline-block;
+  color: #a77b80;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 35px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  position: relative;
+  display: block;
+  width: 280px;
+  height: 180px;
+  margin: 0 auto;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+  animation: envelopeFloat 2.5s ease-in-out infinite;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #d99aa5;
+  border-radius: 8px;
+  box-shadow: 0 15px 30px rgba(115, 64, 75, 0.18);
+}
+
+.envelope-letter {
+  position: absolute;
+  z-index: 2;
+  left: 15px;
+  right: 15px;
+  bottom: 10px;
+  height: 145px;
+  padding: 25px 10px;
+  background: #fffdf9;
+  border: 1px solid #ead5d7;
+  color: #a34f65;
+  font-family: "Great Vibes", cursive;
+  font-size: 23px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.9s ease;
+}
+
+.letter-heart {
+  font-size: 22px;
+  margin-top: 8px;
+}
+
+.envelope-flap {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 105px solid #c77b89;
+  transform-origin: top center;
+  transition: transform 0.7s ease;
+}
+
+.envelope-front {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: #e6aab3;
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 8px;
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  background: #a34f65;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  font-size: 19px;
+  transition: opacity 0.3s ease;
+}
+
+/* ENVELOPE OPEN ANIMATION */
+
+.envelope.opened {
+  animation: none;
+}
+
+.envelope.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.opened .envelope-letter {
+  transform: translateY(-115px);
+}
+
+.envelope.opened .envelope-seal {
+  opacity: 0;
+}
+
+.email-caption {
+  color: #a77b80;
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+/* INVITATION REVEAL */
+
+.invitation-wrapper {
+  opacity: 0;
+  transform: translateY(25px);
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+.invitation-wrapper.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* KEYFRAMES */
+
+@keyframes emailAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes envelopeFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes heartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .envelope {
+    transform: scale(0.9);
+  }
+
+  .email-message h2 {
+    font-size: 24px;
+  }
+}

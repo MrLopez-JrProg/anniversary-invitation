@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Anniversary Invitation</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="loveletter.css" />
+  </head>
+
+  <body>
+    <!-- EMAIL INTRO OVERLAY -->
+    <div class="email-intro" id="emailIntro">
+
+        <div class="email-container">
+
+            <div class="email-message">
+                <span class="email-heart">♥</span>
+                <h2>You've Got Mail!</h2>
+                <p>You have a special message waiting for you.</p>
+                <span class="click-text">Click the envelope to open</span>
+            </div>
+
+            <button type="button"
+                class="envelope"
+                id="openEnvelope"
+                aria-label="Open your anniversary invitation">
+
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter">
+                    <span>To My Dearest Darling</span>
+                    <span class="letter-heart">♥</span>
+                </div>
+
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+
+                <div class="envelope-seal">♥</div>
+
+            </button>
+
+            <p class="email-caption">
+                A little surprise, made just for you.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="invitation-wrapper">
+      <div class="invitation-card">
+        <div class="top-heart">♥</div>
+
+        <div class="eyebrow">A Celebration of Love</div>
+
+        <h1 class="main-title">Our 7th Year Anniversary</h1>
+
+        <div class="subtitle">ANOTHER YEAR, ANOTHER CHAPTER</div>
+
+        <div class="divider">
+          <span></span>
+          <i>♥</i>
+          <span></span>
+        </div>
+
+        <h2 class="letter-heading">My Darling Lovely,</h2>
+
+        <div class="letter-content">
+          <p>
+            If I could choose someone to spend every chapter of my life with, I
+            would still choose you. Over and over again, without hesitation.
+          </p>
+
+          <p>
+            Thank you for every laugh, every hug, every little moment, and even
+            the challenges that made our love stronger.
+          </p>
+
+          <p>
+            You have become my favorite person, my safe place, and the reason
+            behind so many of my smiles. I may not always have the perfect
+            words, but I hope you always feel how much you mean to me.
+          </p>
+
+          <p>
+            And now, I would love to celebrate another beautiful year of
+            <span class="highlight">us</span>. Just you and me, making another
+            memory worth keeping forever.
+          </p>
+        </div>
+
+        <div class="divider">
+          <span></span>
+          <i>♡</i>
+          <span></span>
+        </div>
+
+        <div class="event-details">
+          <h3>A Special Date With You</h3>
+
+          <div class="detail-item">
+            <span class="detail-label">Date</span>
+            <div class="detail-value">December 25, 2026</div>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Time</span>
+            <div class="detail-value">6:00 PM onwards</div>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Location</span>
+            <div class="detail-value">Route 95 Diner</div>
+          </div>
+
+          <div class="detail-item">
+            <span class="detail-label">Dress Code</span>
+            <div class="detail-value">Something Beautiful</div>
+          </div>
+        </div>
+
+        <div class="closing-message">
+          "Here's to the memories we've made, the love we continue to share, and
+          all the beautiful tomorrows waiting for us."
+        </div>
+
+        <div class="signature">Forever Yours,</div>
+        <div class="signature">Rusty Roy A. Lopez</div>
+
+        <div class="bottom-heart">♥</div>
+
+        <div class="footer">Just You & Me · Always</div>
+      </div>
+    </div>
+  </body>
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const envelope = document.getElementById("openEnvelope");
+        const emailIntro = document.getElementById("emailIntro");
+        const invitation = document.querySelector(".invitation-wrapper");
+
+        envelope.addEventListener("click", function () {
+
+            // Prevent clicking multiple times
+            if (envelope.classList.contains("opened")) {
+                return;
+            }
+
+            // Open the envelope
+            envelope.classList.add("opened");
+
+            // Wait for the letter animation
+            setTimeout(function () {
+
+                // Hide the email intro
+                emailIntro.classList.add("hide");
+
+                // Reveal the anniversary invitation
+                invitation.classList.add("show");
+
+            }, 1200);
+
+        });
+
+    });
+
+
+  </script>
+</html>
